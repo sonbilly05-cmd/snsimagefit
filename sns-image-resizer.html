@@ -1,0 +1,898 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SNS 이미지 사이즈 변환기 - 무료 썸네일 리사이즈 도구</title>
+  <meta name="description" content="이미지를 브라우저에서 바로 인스타그램, 유튜브, 블로그, 스마트스토어 권장 사이즈로 자르고 다운로드하는 무료 도구입니다.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://snsimagefit.com/sns-image-resizer.html">
+  <meta property="og:title" content="SNS 이미지 사이즈 변환기">
+  <meta property="og:description" content="이미지를 업로드 없이 브라우저에서 바로 SNS 권장 사이즈로 변환하고 다운로드하세요.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://snsimagefit.com/sns-image-resizer.html">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "SNS 이미지 사이즈 변환기",
+      "applicationCategory": "MultimediaApplication",
+      "operatingSystem": "Web",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "description": "이미지를 브라우저에서 바로 SNS 권장 사이즈로 자르고 다운로드하는 무료 웹 도구입니다."
+    }
+  </script>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "업로드한 이미지는 서버에 저장되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아니요. 이미지는 사용자의 브라우저 안에서만 처리되며 서버로 전송되지 않습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "어떤 파일 형식을 지원하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "JPG, PNG, WebP 이미지를 불러올 수 있고 PNG, JPG, WebP 형식으로 저장할 수 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "상업용 콘텐츠 제작에도 사용할 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "도구 사용에는 제한이 없지만, 업로드한 원본 이미지의 저작권과 사용 권한은 사용자가 직접 확인해야 합니다."
+          }
+        }
+      ]
+    }
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f6f7f9;
+      --ink: #172026;
+      --muted: #65717b;
+      --line: #d9e0e6;
+      --panel: #ffffff;
+      --accent: #0f8b8d;
+      --accent-2: #e85d35;
+      --accent-3: #255f85;
+      --soft: #e8f5f5;
+      --shadow: 0 18px 44px rgba(23, 32, 38, .11);
+      font-family: Arial, "Noto Sans KR", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+    }
+
+    header {
+      background: #ffffff;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .wrap {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      min-height: 66px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 18px;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background:
+        linear-gradient(135deg, var(--accent), var(--accent-3));
+      position: relative;
+      box-shadow: 0 8px 18px rgba(15, 139, 141, .24);
+    }
+
+    .brand-mark::after {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border: 2px solid #fff;
+      border-radius: 4px;
+    }
+
+    nav {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    main {
+      padding: 28px 0 48px;
+    }
+
+    .intro {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 24px;
+      align-items: stretch;
+      margin-bottom: 22px;
+    }
+
+    .headline {
+      padding: 28px 0;
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(30px, 4vw, 52px);
+      line-height: 1.04;
+      letter-spacing: 0;
+    }
+
+    .lead {
+      margin: 0;
+      max-width: 670px;
+      color: var(--muted);
+      font-size: 18px;
+      line-height: 1.65;
+    }
+
+    .visual {
+      background: #0f2428;
+      border-radius: 8px;
+      min-height: 260px;
+      overflow: hidden;
+      position: relative;
+      box-shadow: var(--shadow);
+    }
+
+    .visual-grid {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(rgba(255,255,255,.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.08) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+
+    .mock-photo {
+      position: absolute;
+      left: 10%;
+      top: 12%;
+      width: 58%;
+      aspect-ratio: 4 / 5;
+      border-radius: 8px;
+      background:
+        radial-gradient(circle at 32% 28%, #f7d36f 0 11%, transparent 12%),
+        linear-gradient(150deg, #93c8c1 0 38%, #2c6d84 39% 68%, #123b42 69%);
+      box-shadow: 0 20px 42px rgba(0,0,0,.34);
+    }
+
+    .crop-frame {
+      position: absolute;
+      right: 9%;
+      bottom: 12%;
+      width: 48%;
+      aspect-ratio: 16 / 9;
+      border: 3px solid #fff;
+      border-radius: 6px;
+      box-shadow: 0 16px 30px rgba(0,0,0,.28);
+    }
+
+    .tool {
+      display: grid;
+      grid-template-columns: 310px 1fr 280px;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .panel,
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: 0 12px 28px rgba(23, 32, 38, .06);
+    }
+
+    .panel {
+      padding: 18px;
+    }
+
+    h2 {
+      margin: 0 0 14px;
+      font-size: 18px;
+      line-height: 1.3;
+      letter-spacing: 0;
+    }
+
+    .upload {
+      display: grid;
+      place-items: center;
+      gap: 12px;
+      min-height: 174px;
+      padding: 18px;
+      border: 2px dashed #b9c6cf;
+      border-radius: 8px;
+      text-align: center;
+      background: #fbfcfd;
+      cursor: pointer;
+    }
+
+    .upload input { display: none; }
+
+    .upload-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 8px;
+      background: var(--soft);
+      display: grid;
+      place-items: center;
+      color: var(--accent);
+      font-size: 25px;
+      font-weight: 800;
+    }
+
+    .upload strong {
+      display: block;
+      font-size: 16px;
+      margin-bottom: 4px;
+    }
+
+    .hint,
+    .small {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .preset-list {
+      display: grid;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .preset {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      padding: 11px 12px;
+      color: var(--ink);
+      cursor: pointer;
+      text-align: left;
+      font: inherit;
+    }
+
+    .preset.active {
+      border-color: var(--accent);
+      background: var(--soft);
+      box-shadow: 0 0 0 2px rgba(15,139,141,.12);
+    }
+
+    .preset span {
+      color: var(--muted);
+      font-size: 12px;
+      align-self: center;
+    }
+
+    .workspace {
+      padding: 18px;
+      min-height: 520px;
+    }
+
+    .canvas-shell {
+      display: grid;
+      place-items: center;
+      min-height: 428px;
+      border-radius: 8px;
+      background:
+        linear-gradient(45deg, #eef2f4 25%, transparent 25%),
+        linear-gradient(-45deg, #eef2f4 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #eef2f4 75%),
+        linear-gradient(-45deg, transparent 75%, #eef2f4 75%);
+      background-size: 26px 26px;
+      background-position: 0 0, 0 13px, 13px -13px, -13px 0;
+      overflow: hidden;
+    }
+
+    canvas {
+      max-width: 100%;
+      max-height: 420px;
+      border-radius: 6px;
+      box-shadow: 0 16px 34px rgba(23, 32, 38, .18);
+      background: #fff;
+    }
+
+    .controls {
+      display: grid;
+      gap: 14px;
+    }
+
+    label {
+      display: grid;
+      gap: 7px;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+    }
+
+    .number-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    input[type="number"],
+    select {
+      width: 100%;
+      min-height: 42px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 0 10px;
+      font: inherit;
+      color: var(--ink);
+      background: #fff;
+    }
+
+    .buttons {
+      display: grid;
+      gap: 10px;
+      margin-top: 2px;
+    }
+
+    button.primary,
+    button.secondary {
+      min-height: 46px;
+      border-radius: 8px;
+      border: 0;
+      font: inherit;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    button.primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    button.secondary {
+      background: #edf2f5;
+      color: var(--ink);
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .stat {
+      background: #f7fafb;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 10px;
+      min-height: 70px;
+    }
+
+    .stat b {
+      display: block;
+      font-size: 18px;
+      margin-bottom: 4px;
+    }
+
+    .content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 22px;
+    }
+
+    .card {
+      padding: 20px;
+    }
+
+    .card p,
+    .card li {
+      color: var(--muted);
+      line-height: 1.7;
+      font-size: 15px;
+    }
+
+    .card ul,
+    .card ol {
+      padding-left: 20px;
+      margin-bottom: 0;
+    }
+
+    .steps-card {
+      border-color: rgba(15, 139, 141, .36);
+      background: #f7fcfc;
+    }
+
+    .steps-card h2 {
+      font-size: 26px;
+      margin-bottom: 16px;
+    }
+
+    .steps-card ol {
+      display: grid;
+      gap: 12px;
+      padding-left: 0;
+      list-style: none;
+      counter-reset: step;
+    }
+
+    .steps-card li {
+      counter-increment: step;
+      display: grid;
+      grid-template-columns: 42px 1fr;
+      align-items: center;
+      gap: 12px;
+      color: var(--ink);
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 1.45;
+    }
+
+    .steps-card li::before {
+      content: counter(step);
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 18px;
+    }
+
+    .wide {
+      grid-column: 1 / -1;
+    }
+
+    .notice {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 8px;
+      background: #fff7ed;
+      border: 1px solid #f5c99b;
+      color: #6b3f12;
+      line-height: 1.6;
+      font-size: 14px;
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 24px 0 34px;
+      color: var(--muted);
+      font-size: 13px;
+      background: #fff;
+    }
+
+    .policy {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .policy a { color: var(--accent-3); }
+
+    @media (max-width: 1040px) {
+      .intro,
+      .tool,
+      .content {
+        grid-template-columns: 1fr;
+      }
+
+      .workspace {
+        min-height: auto;
+      }
+
+      .controls {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .buttons,
+      .small.full {
+        grid-column: 1 / -1;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .wrap {
+        width: min(100% - 22px, 1180px);
+      }
+
+      .topbar {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 14px 0;
+      }
+
+      nav {
+        justify-content: flex-start;
+      }
+
+      h1 {
+        font-size: 34px;
+      }
+
+      .lead {
+        font-size: 16px;
+      }
+
+      .controls,
+      .number-grid,
+      .stats {
+        grid-template-columns: 1fr;
+      }
+
+      .canvas-shell {
+        min-height: 310px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap topbar">
+      <div class="brand"><span class="brand-mark" aria-hidden="true"></span>SNS 이미지 사이즈 변환기</div>
+      <nav aria-label="주요 메뉴">
+        <a href="#tool">변환하기</a>
+        <a href="#guide">사용 방법</a>
+        <a href="#faq">FAQ</a>
+        <a href="about.html">소개</a>
+        <a href="privacy.html">개인정보</a>
+        <a href="contact.html">문의</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="intro" aria-labelledby="title">
+      <div class="headline">
+        <h1 id="title">이미지를 업로드하고 필요한 SNS 규격으로 바로 저장하세요</h1>
+        <p class="lead">인스타그램 피드, 릴스 커버, 유튜브 썸네일, 블로그 대표 이미지까지 브라우저 안에서만 처리합니다. 서버 업로드가 없어 빠르고, 개인정보 부담도 적습니다.</p>
+      </div>
+      <div class="visual" aria-hidden="true">
+        <div class="visual-grid"></div>
+        <div class="mock-photo"></div>
+        <div class="crop-frame"></div>
+      </div>
+    </section>
+
+    <section class="tool" id="tool" aria-label="이미지 변환 도구">
+      <aside class="panel">
+        <h2>이미지와 규격</h2>
+        <label class="upload" for="fileInput">
+          <input id="fileInput" type="file" accept="image/png,image/jpeg,image/webp">
+          <span class="upload-icon" aria-hidden="true">+</span>
+          <span><strong>이미지 선택</strong><span class="hint">JPG, PNG, WebP 지원</span></span>
+        </label>
+
+        <div class="preset-list" id="presetList"></div>
+      </aside>
+
+      <section class="panel workspace">
+        <h2>미리보기</h2>
+        <div class="canvas-shell">
+          <canvas id="preview" width="1200" height="630" aria-label="변환될 이미지 미리보기"></canvas>
+        </div>
+        <div class="stats" aria-label="현재 이미지 정보">
+          <div class="stat"><b id="sizeText">1200 x 630</b><span class="small">저장 크기</span></div>
+          <div class="stat"><b id="ratioText">1.91:1</b><span class="small">비율</span></div>
+          <div class="stat"><b id="formatText">PNG</b><span class="small">파일 형식</span></div>
+        </div>
+      </section>
+
+      <aside class="panel">
+        <h2>자르기 설정</h2>
+        <div class="controls">
+          <label>확대
+            <input id="zoom" type="range" min="1" max="3" step="0.01" value="1">
+          </label>
+          <label>가로 위치
+            <input id="offsetX" type="range" min="-100" max="100" step="1" value="0">
+          </label>
+          <label>세로 위치
+            <input id="offsetY" type="range" min="-100" max="100" step="1" value="0">
+          </label>
+          <div class="number-grid">
+            <label>가로
+              <input id="customW" type="number" min="100" max="4000" value="1200">
+            </label>
+            <label>세로
+              <input id="customH" type="number" min="100" max="4000" value="630">
+            </label>
+          </div>
+          <label>저장 형식
+            <select id="format">
+              <option value="image/png">PNG</option>
+              <option value="image/jpeg">JPG</option>
+              <option value="image/webp">WebP</option>
+            </select>
+          </label>
+          <div class="buttons">
+            <button class="primary" id="downloadBtn">다운로드</button>
+            <button class="secondary" id="resetBtn">위치 초기화</button>
+          </div>
+          <p class="small full">파일은 사용자의 브라우저에서만 처리되며 서버로 전송되지 않습니다.</p>
+        </div>
+      </aside>
+    </section>
+
+    <section class="content" id="guide">
+      <article class="card steps-card">
+        <h2>사용 방법</h2>
+        <ol>
+          <li>이미지를 선택합니다.</li>
+          <li>원하는 SNS 규격을 고릅니다.</li>
+          <li>확대와 위치를 조절한 뒤 다운로드합니다.</li>
+        </ol>
+      </article>
+
+      <article class="card">
+        <h2>추천 규격</h2>
+        <ul>
+          <li>유튜브 썸네일: 1280 x 720</li>
+          <li>인스타그램 피드: 1080 x 1080</li>
+          <li>인스타그램 세로 피드: 1080 x 1350</li>
+          <li>블로그 대표 이미지: 1200 x 630</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h2>이미지를 잘 자르는 팁</h2>
+        <ul>
+          <li>텍스트가 들어간 이미지는 가장자리에 너무 붙이지 않는 것이 좋습니다.</li>
+          <li>유튜브 썸네일은 작은 화면에서도 읽히도록 핵심 문구를 크게 배치하세요.</li>
+          <li>인스타그램 세로 피드는 중앙부에 중요한 피사체를 두면 잘림이 적습니다.</li>
+          <li>블로그 대표 이미지는 검색 결과와 공유 카드에서 모두 보이도록 1200 x 630 비율을 추천합니다.</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h2>지원 형식과 보안</h2>
+        <p>JPG, PNG, WebP 이미지를 불러올 수 있으며 PNG, JPG, WebP로 저장할 수 있습니다. 변환 과정은 사용자의 기기에서 실행되므로 이미지가 외부 서버에 저장되지 않습니다.</p>
+      </article>
+
+      <article class="card wide" id="faq">
+        <h2>자주 묻는 질문</h2>
+        <p><strong>이미지가 서버에 올라가나요?</strong><br>아니요. 선택한 이미지는 브라우저 안에서만 처리됩니다.</p>
+        <p><strong>원하는 크기를 직접 입력할 수 있나요?</strong><br>네. 오른쪽 설정에서 가로와 세로 값을 직접 입력할 수 있습니다.</p>
+        <p><strong>다운로드한 이미지를 상업용으로 써도 되나요?</strong><br>도구 사용에는 제한이 없지만, 원본 이미지의 저작권과 사용 권한은 직접 확인해야 합니다.</p>
+        <p><strong>모바일에서도 사용할 수 있나요?</strong><br>가능합니다. 다만 큰 이미지는 기기 성능에 따라 처리 시간이 길어질 수 있습니다.</p>
+      </article>
+
+      <article class="card" id="policy">
+        <h2>개인정보 처리방침 요약</h2>
+        <p>선택한 이미지는 서버에 업로드되지 않고 사용자의 브라우저에서만 처리됩니다. 이 예시 사이트는 회원가입, 댓글, 결제 기능을 포함하지 않습니다. 실제 배포 시 광고, 분석 도구를 붙인다면 해당 도구의 쿠키 사용 안내를 추가해야 합니다.</p>
+        <p><a href="privacy.html">전체 개인정보 처리방침 보기</a></p>
+      </article>
+
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <strong>SNS 이미지 사이즈 변환기</strong>
+      <div class="policy">
+        <a href="sns-image-resizer.html">도구</a>
+        <a href="about.html">사이트 소개</a>
+        <a href="privacy.html">개인정보 처리방침</a>
+        <a href="contact.html">문의</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const presets = [
+      { name: "블로그 대표 이미지", w: 1200, h: 630 },
+      { name: "유튜브 썸네일", w: 1280, h: 720 },
+      { name: "인스타 정사각 피드", w: 1080, h: 1080 },
+      { name: "인스타 세로 피드", w: 1080, h: 1350 },
+      { name: "릴스/쇼츠 커버", w: 1080, h: 1920 },
+      { name: "스마트스토어 정사각", w: 1000, h: 1000 }
+    ];
+
+    const fileInput = document.getElementById("fileInput");
+    const presetList = document.getElementById("presetList");
+    const canvas = document.getElementById("preview");
+    const ctx = canvas.getContext("2d");
+    const zoom = document.getElementById("zoom");
+    const offsetX = document.getElementById("offsetX");
+    const offsetY = document.getElementById("offsetY");
+    const customW = document.getElementById("customW");
+    const customH = document.getElementById("customH");
+    const format = document.getElementById("format");
+    const sizeText = document.getElementById("sizeText");
+    const ratioText = document.getElementById("ratioText");
+    const formatText = document.getElementById("formatText");
+    const downloadBtn = document.getElementById("downloadBtn");
+    const resetBtn = document.getElementById("resetBtn");
+
+    let image = null;
+    let activePreset = 0;
+
+    function gcd(a, b) {
+      return b ? gcd(b, a % b) : a;
+    }
+
+    function drawPlaceholder() {
+      const w = Number(customW.value);
+      const h = Number(customH.value);
+      canvas.width = w;
+      canvas.height = h;
+      const grad = ctx.createLinearGradient(0, 0, w, h);
+      grad.addColorStop(0, "#e8f5f5");
+      grad.addColorStop(.58, "#ffffff");
+      grad.addColorStop(1, "#fbeee8");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, w, h);
+      ctx.fillStyle = "#0f8b8d";
+      ctx.beginPath();
+      ctx.arc(w * .28, h * .36, Math.min(w, h) * .12, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = "#255f85";
+      ctx.beginPath();
+      ctx.moveTo(w * .08, h * .82);
+      ctx.lineTo(w * .42, h * .48);
+      ctx.lineTo(w * .62, h * .82);
+      ctx.closePath();
+      ctx.fill();
+      ctx.fillStyle = "#e85d35";
+      ctx.beginPath();
+      ctx.moveTo(w * .42, h * .82);
+      ctx.lineTo(w * .72, h * .38);
+      ctx.lineTo(w * .94, h * .82);
+      ctx.closePath();
+      ctx.fill();
+      ctx.fillStyle = "#172026";
+      ctx.font = `700 ${Math.max(22, Math.floor(w / 25))}px Arial`;
+      ctx.textAlign = "center";
+      ctx.fillText("이미지를 선택해 주세요", w / 2, h * .18);
+      updateInfo();
+    }
+
+    function render() {
+      const w = Number(customW.value);
+      const h = Number(customH.value);
+      canvas.width = w;
+      canvas.height = h;
+      ctx.clearRect(0, 0, w, h);
+
+      if (!image) {
+        drawPlaceholder();
+        return;
+      }
+
+      const baseScale = Math.max(w / image.width, h / image.height);
+      const scale = baseScale * Number(zoom.value);
+      const drawW = image.width * scale;
+      const drawH = image.height * scale;
+      const maxMoveX = Math.max(0, (drawW - w) / 2);
+      const maxMoveY = Math.max(0, (drawH - h) / 2);
+      const x = (w - drawW) / 2 + maxMoveX * Number(offsetX.value) / 100;
+      const y = (h - drawH) / 2 + maxMoveY * Number(offsetY.value) / 100;
+
+      ctx.fillStyle = "#fff";
+      ctx.fillRect(0, 0, w, h);
+      ctx.drawImage(image, x, y, drawW, drawH);
+      updateInfo();
+    }
+
+    function updateInfo() {
+      const w = Number(customW.value);
+      const h = Number(customH.value);
+      const divisor = gcd(w, h);
+      sizeText.textContent = `${w} x ${h}`;
+      ratioText.textContent = `${w / divisor}:${h / divisor}`;
+      formatText.textContent = format.options[format.selectedIndex].text;
+    }
+
+    function setPreset(index) {
+      activePreset = index;
+      customW.value = presets[index].w;
+      customH.value = presets[index].h;
+      document.querySelectorAll(".preset").forEach((button, buttonIndex) => {
+        button.classList.toggle("active", buttonIndex === index);
+      });
+      render();
+    }
+
+    presets.forEach((preset, index) => {
+      const button = document.createElement("button");
+      button.className = "preset" + (index === 0 ? " active" : "");
+      button.type = "button";
+      button.dataset.presetIndex = String(index);
+      button.innerHTML = `<strong>${preset.name}</strong><span>${preset.w} x ${preset.h}</span>`;
+      button.addEventListener("click", () => setPreset(index));
+      presetList.appendChild(button);
+    });
+
+    fileInput.addEventListener("change", (event) => {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = () => {
+        const nextImage = new Image();
+        nextImage.onload = () => {
+          image = nextImage;
+          zoom.value = 1;
+          offsetX.value = 0;
+          offsetY.value = 0;
+          render();
+        };
+        nextImage.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    [zoom, offsetX, offsetY, customW, customH, format].forEach((control) => {
+      control.addEventListener("input", render);
+    });
+
+    resetBtn.addEventListener("click", () => {
+      zoom.value = 1;
+      offsetX.value = 0;
+      offsetY.value = 0;
+      render();
+    });
+
+    downloadBtn.addEventListener("click", () => {
+      const mime = format.value;
+      const extension = mime.split("/")[1].replace("jpeg", "jpg");
+      const link = document.createElement("a");
+      link.download = `sns-image-${customW.value}x${customH.value}.${extension}`;
+      link.href = canvas.toDataURL(mime, .92);
+      link.click();
+    });
+
+    setPreset(activePreset);
+  </script>
+</body>
+</html>

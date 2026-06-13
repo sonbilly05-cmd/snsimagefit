@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>사이트 소개 - SNS 이미지 사이즈 변환기</title>
+  <meta name="description" content="SNS 이미지 사이즈 변환기의 목적, 제공 기능, 운영 원칙을 안내합니다.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://snsimagefit.com/about.html">
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --ink: #172026;
+      --muted: #65717b;
+      --line: #d9e0e6;
+      --panel: #fff;
+      --accent: #0f8b8d;
+      --accent-3: #255f85;
+      font-family: Arial, "Noto Sans KR", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); }
+    header, footer { background: #fff; border-bottom: 1px solid var(--line); }
+    footer { border-top: 1px solid var(--line); border-bottom: 0; color: var(--muted); font-size: 13px; }
+    .wrap { width: min(920px, calc(100% - 32px)); margin: 0 auto; }
+    .topbar { min-height: 66px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+    .brand { font-weight: 800; font-size: 18px; color: var(--ink); text-decoration: none; }
+    nav { display: flex; gap: 14px; flex-wrap: wrap; }
+    nav a, footer a { color: var(--accent-3); text-decoration: none; font-weight: 700; }
+    main { padding: 36px 0 52px; }
+    article { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 26px; box-shadow: 0 12px 28px rgba(23, 32, 38, .06); }
+    h1 { margin: 0 0 14px; font-size: 34px; letter-spacing: 0; }
+    h2 { margin: 28px 0 10px; font-size: 20px; letter-spacing: 0; }
+    p, li { color: var(--muted); line-height: 1.75; font-size: 15px; }
+    ul { padding-left: 20px; }
+    footer .wrap { padding: 24px 0 34px; display: flex; gap: 14px; flex-wrap: wrap; }
+    @media (max-width: 640px) {
+      .topbar { align-items: flex-start; flex-direction: column; padding: 14px 0; }
+      h1 { font-size: 30px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap topbar">
+      <a class="brand" href="sns-image-resizer.html">SNS 이미지 사이즈 변환기</a>
+      <nav aria-label="주요 메뉴">
+        <a href="sns-image-resizer.html">도구</a>
+        <a href="privacy.html">개인정보</a>
+        <a href="contact.html">문의</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <article>
+      <h1>사이트 소개</h1>
+      <p>SNS 이미지 사이즈 변환기는 블로그, 유튜브, 인스타그램, 쇼핑몰 운영자가 자주 겪는 이미지 규격 문제를 빠르게 해결하기 위해 만든 무료 웹 도구입니다.</p>
+      <p>이미지를 서버에 올리지 않고 브라우저에서 바로 자르고 저장할 수 있도록 설계했습니다. 사용자는 별도 프로그램 설치 없이 필요한 규격을 선택하고, 확대와 위치를 조절한 뒤 결과 이미지를 다운로드할 수 있습니다.</p>
+
+      <h2>제공 기능</h2>
+      <ul>
+        <li>유튜브 썸네일, 인스타그램 피드, 릴스 커버, 블로그 대표 이미지 규격 제공</li>
+        <li>직접 입력 가능한 사용자 지정 가로·세로 크기</li>
+        <li>확대, 가로 위치, 세로 위치 조절</li>
+        <li>PNG, JPG, WebP 저장 형식 지원</li>
+      </ul>
+
+      <h2>운영 원칙</h2>
+      <p>이 사이트는 실제로 작동하는 기능과 사용자가 이해하기 쉬운 안내를 우선합니다. 광고나 분석 도구를 추가하더라도 개인정보 처리방침에 관련 내용을 명확히 반영하는 것을 원칙으로 합니다.</p>
+    </article>
+  </main>
+  <footer>
+    <div class="wrap">
+      <a href="sns-image-resizer.html">도구</a>
+      <a href="privacy.html">개인정보 처리방침</a>
+      <a href="contact.html">문의</a>
+    </div>
+  </footer>
+</body>
+</html>
